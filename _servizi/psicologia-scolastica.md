@@ -10,9 +10,9 @@ h1: Psicologia scolastica e supporto DSA/ADHD a Padova
 lede: Le difficoltà scolastiche non sono riducibili a una semplice questione di rendimento. Cosa succede quando questo importante percorso, anziché essere un’occasione di crescita, diventa fonte di ansia, insicurezze e frustrazione?
 per_chi:
   - Incertezza su scelte di studio e organizzazione
-  - Difficoltà nel passaggio all'indipendenza
+  - Ansia da prestazione scolastica o universitaria
   - Bassa autostima o senso di inadeguatezza
-  - Difficoltà nelle relazioni sentimentali o amicali
+  - Metodo di studio, concentrazione e gestione del tempo
   - DSA, ADHD, BES
   - Bullismo
 faq:
@@ -34,3 +34,5 @@ La scuola rappresenta uno dei contesti più importanti per lo sviluppo personale
 D'altro canto, un’attenzione particolare merita il percorso scolastico di studenti con Bisogni Educativi Speciali (BES), Disturbi Specifici dell’Apprendimento (DSA) e Disturbo da Deficit di Attenzione/Iperattività (ADHD). Le difficoltà nell’apprendimento, nell’attenzione, nella pianificazione o nella gestione del tempo possono rendere l’esperienza scolastica particolarmente faticosa, influenzando non soltanto i risultati, ma anche la motivazione, l’autostima e il senso di autoefficacia nel breve e lungo termine.
 
 Eppure, **non esiste un unico modo di apprendere, così come non esiste un unico modo di esprimere le proprie capacità.** Il percorso si propone di offrire uno spazio di ascolto e comprensione delle difficoltà emotive, scolastiche e relazionali, aiutando bambini e ragazzi a riconoscere le proprie risorse e a sviluppare maggiore fiducia in se stessi. Lavoreremo insieme per individuare strategie di studio e organizzazione personalizzate, migliorare la gestione dell’ansia e delle emozioni, rafforzare le competenze sociali e affrontare con maggiore consapevolezza le scelte legate al proprio futuro.
+
+Quando le difficoltà scolastiche si accompagnano a una forte attivazione emotiva è possibile integrare il lavoro con il percorso per [ansia, stress e attacchi di panico](/servizi/ansia-e-stress/); i colloqui si svolgono online o presso lo [studio di psicologia a Padova](/psicologa-padova/).

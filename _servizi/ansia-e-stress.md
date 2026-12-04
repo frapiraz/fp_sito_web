@@ -30,3 +30,5 @@ Ecco che lo stress cronico, legato a lavoro, studio, carichi familiari o relazio
 ## Come lavoriamo nel percorso
 
 Entra qui in gioco il lavoro della terapia. In questo percorso lavoreremo assieme per riconoscere i segnali dell’ansia prima che diventino travolgenti: capiremo da dove nasce, quali pensieri e quali situazioni la alimentano, e costruiremo delle strategie concrete che ti permetteranno di attraversarla invece di evitarla.
+
+Se desideri approfondire il lavoro su di te in un percorso più ampio puoi scoprire anche la [psicoterapia individuale](/servizi/psicoterapia-individuale/) oppure conoscere le modalità di ricevimento presso lo [studio di psicologia a Padova](/psicologa-padova/).
