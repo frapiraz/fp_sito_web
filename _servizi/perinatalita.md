@@ -4,8 +4,9 @@ order: 30
 icon: home
 card_excerpt: Sostegno durante la gravidanza e il post partum per ritrovare un equilibrio tra genitorialità e identità personale.
 title: Psicologa perinatale a Padova
-description: Sostegno psicologico perinatale a Padova per gravidanza, post partum, difficoltà emotive e genitorialità. Uno spazio per ritrovare equilibrio e benessere.
-h1: 'Gravidanza e genitorialità: attraversare il cambiamento'
+description: "Psicologa perinatale a Padova e online: sostegno in gravidanza, post partum, genitorialità e primo anno di vita del bambino. Primo colloquio gratuito."
+service_type: Sostegno psicologico perinatale
+h1: "Psicologia perinatale a Padova: gravidanza e post partum"
 lede: Diventare genitori è un cambiamento profondo, che porta con sé nuove emozioni, responsabilità e modi di riconoscersi. Ma chi si prende cura di noi mentre impariamo a prenderci cura di qualcun altro?
 per_chi:
   - Chi vive difficoltà emotive durante la gravidanza
@@ -24,7 +25,7 @@ faq:
   - q: Quando può essere utile rivolgersi a una psicologa perinatale?
     a: 'Il sostegno psicologico perinatale può essere utile durante la gravidanza, dopo la nascita o nel percorso verso la genitorialità. Non è necessario vivere una difficoltà particolarmente intensa: anche il desiderio di comprendere le proprie emozioni e affrontare con maggiore consapevolezza i cambiamenti può essere un buon motivo per chiedere supporto.'
   - q: È normale provare ansia, tristezza o emozioni contrastanti dopo la nascita?
-    a: Sì, la nascita di un bambino può accompagnarsi a emozioni molto diverse, anche apparentemente contraddittorie\. Gioia, paura, stanchezza e tristezza possono coesistere\. Se queste emozioni diventano persistenti, particolarmente intense o interferiscono con la quotidianità, può essere importante cercare un sostegno professionale\.
+    a: "Sì, la nascita di un bambino può accompagnarsi a emozioni molto diverse, anche apparentemente contraddittorie. Gioia, paura, stanchezza e tristezza possono coesistere. Se queste emozioni diventano persistenti, particolarmente intense o interferiscono con la quotidianità, può essere importante cercare un sostegno professionale."
   - q: È normale sentire di aver perso una parte di sé dopo essere diventati genitori?
     a: La genitorialità può modificare profondamente abitudini, priorità e percezione di sé. Può capitare di sentirsi distanti dalla propria identità precedente o di faticare a riconoscere i propri bisogni. Il percorso psicologico può aiutare a ritrovare spazio per la propria individualità, integrandola con il nuovo ruolo genitoriale.
   - q: Posso rivolgermi a una psicologa perinatale anche per difficoltà nella gestione del neonato?
@@ -34,9 +35,13 @@ redirect_from:
   - /servizi/percorso-individuale/
 ---
 
+## Cambiamenti emotivi in gravidanza e dopo la nascita
+
 La gravidanza e il periodo successivo alla nascita rappresentano fasi di profonda trasformazione, che coinvolgono non soltanto il corpo, ma anche l’identità personale e le relazioni interpersonali. Nell’immaginario collettivo, la maternità e la genitorialità vengono principalmente associate a sentimenti di gioia, realizzazione e amore incondizionato. Eppure, l’esperienza reale può essere molto più complessa. Accanto all’entusiasmo e alla felicità possono emergere paura, tristezza, irritabilità, senso di inadeguatezza, solitudine o difficoltà nel riconoscersi nel proprio nuovo ruolo. Anche il rapporto con il partner, con il proprio corpo e con le aspettative familiari e sociali può cambiare, richiedendo la ricerca di nuovi equilibri. Da un lato, diventare genitori non significa smettere di essere se stessi, ma dall'altro, tra nuove responsabilità, aspettative e bisogni da accogliere, può capitare di sentirsi distanti dalla persona che si era prima. È bene sottolineare che queste esperienze non riguardano necessariamente soltanto la madre, ma possono coinvolgere anche il partner e la relazione di coppia.
 
 Il periodo perinatale può inoltre essere accompagnato da difficoltà emotive più intense, come ansia in gravidanza, paura del parto, baby blues, depressione post partum o difficoltà nell’adattamento alla nuova quotidianità. Anche esperienze di infertilità, percorsi di procreazione medicalmente assistita, perdite gestazionali o nascite traumatiche possono avere un impatto significativo sul benessere psicologico.
+
+## Cosa affrontiamo nel percorso perinatale
 
 Lavoreremo insieme per riconoscere i propri bisogni e quelli del proprio bambino, affrontare le difficoltà emotive e relazionali, valorizzare le risorse personali e ritrovare un equilibrio tra la propria individualità e il nuovo ruolo genitoriale.
 

@@ -660,3 +660,26 @@ sup.ref{scroll-margin-top:110px;}
   .wa-float:focus-visible{outline:3px solid var(--focus);outline-offset:3px;}
   .wa-float.is-hidden{opacity:0;transform:scale(.8);pointer-events:none;}
 }
+
+/* ============ Pagine servizi, landing Padova, blog CTA e footer ============ */
+.service-body h2{font-size:clamp(1.25rem, 2.2vw, 1.55rem);margin:1.7em 0 .5em;}
+.service-body h2:first-child{margin-top:0;}
+.servizio h2.servizio-side-title{font-size:1.12rem;margin:0 0 14px;}
+.studio-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;}
+@media (max-width:780px){ .studio-grid{grid-template-columns:1fr;} }
+.contact-studio-link{margin:20px 0 0;}
+.post-cta{
+  margin-top:48px;padding:28px;border:1px solid var(--line);border-radius:26px 8px 26px 8px;
+  background:color-mix(in srgb, var(--paper-soft) 70%, transparent);
+}
+.post-cta h2{font-size:1.35rem;margin:0 0 8px;}
+.post-cta p{color:var(--ink-soft);margin:0;}
+.post-cta p a{color:var(--sage-dark);font-weight:600;}
+.footer-services{
+  display:flex;flex-wrap:wrap;gap:10px 20px;list-style:none;padding:18px 0 0;margin:18px 0 0;
+  border-top:1px solid var(--line);
+}
+.footer-services a{text-decoration:none;color:var(--ink-soft);font-size:.88rem;}
+.footer-services a:hover{color:var(--ink);}
+.fine-print a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);}
+.fine-print a:hover{color:var(--ink);}

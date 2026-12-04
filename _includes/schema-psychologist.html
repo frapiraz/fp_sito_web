@@ -1,0 +1,63 @@
+{%- capture indirizzo_maps -%}{{ site.nap.street }}, {{ site.nap.postal_code }} {{ site.nap.city }}{%- endcapture -%}
+{%- capture maps_url -%}https://www.google.com/maps/search/?api=1&query={{ indirizzo_maps | url_encode }}{%- endcapture -%}
+{%- assign servizi_schema = site.servizi | sort: 'order' -%}
+<!-- Dati strutturati Psychologist generati da site.nap e site.servizi -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Psychologist",
+  "@id": {{ '/' | absolute_url | append: '#psychologist' | jsonify }},
+  "name": {{ site.nap.name | jsonify }},
+  "url": {{ '/' | absolute_url | jsonify }},
+  "description": {{ include.description | default: page.description | default: site.description | jsonify }},
+  "image": [
+    {{ '/assets/img/og-image.png' | absolute_url | jsonify }},
+    {{ '/assets/img/francesca-chi-sono.jpg' | absolute_url | jsonify }}
+  ],
+  "logo": {{ site.logo | absolute_url | jsonify }},
+  "priceRange": "€€",
+  "telephone": {{ site.nap.phone | jsonify }},
+  "email": {{ site.nap.email | jsonify }},
+  "hasMap": {{ maps_url | jsonify }},
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": {{ site.nap.street | jsonify }},
+    "postalCode": {{ site.nap.postal_code | jsonify }},
+    "addressLocality": {{ site.nap.city | jsonify }},
+    "addressRegion": {{ site.nap.province | jsonify }},
+    "addressCountry": {{ site.nap.country | jsonify }}
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": {{ site.nap.city | jsonify }}
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Provincia di Padova"
+    }
+  ],
+  "knowsLanguage": {{ site.nap.languages | jsonify }},
+  "alumniOf": {
+    "@type": "EducationalOrganization",
+    "name": {{ site.nap.school | jsonify }}
+  }{% if servizi_schema.size > 0 %},
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Servizi psicologici a Padova e online",
+    "itemListElement": [
+      {% for s in servizi_schema %}{
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": {{ s.card_title | default: s.title | jsonify }},
+          "serviceType": {{ s.service_type | default: "Sostegno psicologico" | jsonify }},
+          "url": {{ s.url | absolute_url | jsonify }}
+        }
+      }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  }{% endif %}{% if site.nap.same_as.size > 0 %},
+  "sameAs": {{ site.nap.same_as | jsonify }}{% endif %}
+}
+</script>

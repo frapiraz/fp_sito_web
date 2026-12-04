@@ -113,6 +113,11 @@ collections:
         name: "description"
         widget: "text"
         hint: "Il testo sotto il titolo nei risultati di ricerca. Circa 150-160 caratteri."
+      - label: "Tipo di servizio (dati strutturati SEO)"
+        name: "service_type"
+        widget: "string"
+        required: false
+        hint: "Es. «Sostegno psicologico e psicoterapia integrata», «Psicologia scolastica», «Terapia di coppia». Usato nei dati strutturati Schema.org."
       - label: "Titolo della pagina (H1)"
         name: "h1"
         widget: "string"

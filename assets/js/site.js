@@ -30,3 +30,37 @@
     entries.forEach((e) => fab.classList.toggle('is-hidden', e.isIntersecting));
   }, { threshold: 0.2 }).observe(contatti);
 })();
+
+/* Tracciamento clic di contatto (telefono, WhatsApp, email, Google Maps):
+   invia eventi senza cookie a GoatCounter e, quando configurato in _config.yml,
+   richiama l'hook di conversione Google Ads (window.fpTrackConversion). */
+(function () {
+  const detectChannel = (a) => {
+    const explicit = a.getAttribute('data-track');
+    if (explicit) return explicit;
+    const href = (a.getAttribute('href') || '').toLowerCase();
+    if (href.startsWith('tel:')) return 'phone';
+    if (href.startsWith('https://wa.me/')) return 'whatsapp';
+    if (href.startsWith('mailto:')) return 'email';
+    if (href.includes('google.com/maps')) return 'maps';
+    return '';
+  };
+
+  document.addEventListener('click', (e) => {
+    const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    const channel = detectChannel(a);
+    if (!channel) return;
+
+    if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+      window.goatcounter.count({
+        path: 'event/click-' + channel,
+        title: 'Click ' + channel + ' (' + window.location.pathname + ')',
+        event: true
+      });
+    }
+    if (typeof window.fpTrackConversion === 'function') {
+      window.fpTrackConversion(channel);
+    }
+  });
+})();

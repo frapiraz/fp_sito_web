@@ -3,21 +3,32 @@
     <div class="footer-grid">
       <ul class="footer-links">
         <li><a href="{{ '/#chi-sono' | relative_url }}">Chi sono</a></li>
+        <li><a href="{{ '/psicologa-padova/' | relative_url }}">Studio a Padova</a></li>
         <li><a href="{{ '/#servizi' | relative_url }}">Servizi</a></li>
         <li><a href="{{ '/blog/' | relative_url }}">Blog</a></li>
         <li><a href="{{ '/#contatti' | relative_url }}">Contatti</a></li>
         <li><a href="{{ '/privacy-policy/' | relative_url }}">Privacy Policy</a></li>
       </ul>
       <div class="footer-social">
-        <a href="https://www.instagram.com/francescapirazzo.psicologa/" aria-label="Instagram" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
-        <a href="https://www.linkedin.com/in/francesca-pirazzo-26a8a521a/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7M7 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 13v4"/></svg></a>
+        {% if site.nap.instagram %}<a href="{{ site.nap.instagram }}" aria-label="Instagram" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>{% endif %}
+        {% if site.nap.linkedin %}<a href="{{ site.nap.linkedin }}" aria-label="LinkedIn" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7M7 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 13v4"/></svg></a>{% endif %}
       </div>
     </div>
+    {% assign servizi_footer = site.servizi | sort: 'order' %}
+    {% if servizi_footer.size > 0 %}
+    <ul class="footer-services" aria-label="Percorsi e servizi">
+      {% for s in servizi_footer %}
+      <li><a href="{{ s.url | relative_url }}">{{ s.card_title }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
     <p class="fine-print">
       {{ site.nap.name }} — Psicologa &middot;
       {{ site.nap.street }}, {{ site.nap.postal_code }} {{ site.nap.city }} ({{ site.nap.province }}) &middot;
-      Tel. {{ site.nap.phone }} &middot; P.IVA {{ site.nap.piva }}<br>
-      &copy; <span id="year"></span> {{ site.nap.name }} &middot; {{ site.nap.albo }}
+      Tel. <a href="tel:{{ site.nap.phone_link }}" data-track="phone">{{ site.nap.phone }}</a> &middot;
+      <a href="mailto:{{ site.nap.email }}" data-track="email">{{ site.nap.email }}</a> &middot;
+      P.IVA {{ site.nap.piva }}<br>
+      &copy; <span id="year">{{ site.time | date: '%Y' }}</span> {{ site.nap.name }} &middot; {{ site.nap.albo }}
     </p>
   </div>
 </footer>

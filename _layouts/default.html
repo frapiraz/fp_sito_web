@@ -1,3 +1,6 @@
+{%- assign ads_id = site.google_ads.id | strip -%}
+{%- assign has_ads = false -%}
+{%- if ads_id != "" -%}{%- assign has_ads = true -%}{%- endif -%}
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: 'it' }}">
 <head>
@@ -14,11 +17,9 @@
      Limite noto: GitHub Pages non supporta header HTTP personalizzati,
      quindi qui manca X-Frame-Options/frame-ancestors (il tag <meta> non
      puo' impostarlo) e HSTS va servito dalla piattaforma stessa.
-     Se in futuro un form viene collegato a un servizio
-     esterno (Web3forms, Formspree, ecc.), aggiungere il suo dominio a
-     connect-src e/o form-action qui sotto, altrimenti l'invio verra'
-     bloccato silenziosamente dal browser. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://frapiraz.goatcounter.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+     Se google_ads.id viene valorizzato in _config.yml, la CSP si estende
+     automaticamente ai domini Google Ads senza aggiungere 'unsafe-inline'. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at{% if has_ads %} https://www.googletagmanager.com https://www.googleadservices.com{% endif %}; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:{% if has_ads %} https://www.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net{% endif %}; connect-src 'self' https://frapiraz.goatcounter.com{% if has_ads %} https://www.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://*.google-analytics.com{% endif %}; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 
 <!-- jekyll-seo-tag genera automaticamente: title, meta description,
      canonical, Open Graph, Twitter Card — l'equivalente di Yoast,
@@ -38,8 +39,13 @@
 
 <link rel="preload" href="{{ '/assets/fonts/fraunces-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ '/assets/fonts/karla-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+{% if page.preload_image %}<link rel="preload" href="{{ page.preload_image | relative_url }}" as="image" type="{{ page.preload_image_type | default: 'image/webp' }}" fetchpriority="high">{% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+{% if has_ads %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ ads_id | uri_escape }}"></script>
+<script id="ads-config" src="{{ '/assets/js/ads.js' | relative_url }}" data-ads-id="{{ ads_id | escape }}" data-conv-phone="{{ site.google_ads.conversions.phone | escape }}" data-conv-whatsapp="{{ site.google_ads.conversions.whatsapp | escape }}" data-conv-email="{{ site.google_ads.conversions.email | escape }}" defer></script>
+{% endif %}
 </head>
 <body>
 {% include header.html %}
@@ -49,8 +55,8 @@
 {% include footer.html %}
 <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/roots.js' | relative_url }}" defer></script>
-<a class="wa-float" href="https://wa.me/{{ site.nap.phone_link | remove: '+' }}" target="_blank" rel="noopener" aria-label="Contattami su WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></a>
+<a class="wa-float" href="https://wa.me/{{ site.nap.phone_link | remove: '+' }}" target="_blank" rel="noopener" aria-label="Contattami su WhatsApp" data-track="whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></a>
 <script data-goatcounter="https://frapiraz.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+        async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

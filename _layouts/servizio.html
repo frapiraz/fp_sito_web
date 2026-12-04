@@ -12,26 +12,29 @@ layout: default
 
 <section class="hero" style="padding:40px 0 20px;">
   <div class="wrap">
-    <h1 style="font-size:clamp(2rem,4vw,2.9rem);max-width:18ch;">{{ page.h1 | default: page.title }}</h1>
+    <h1 style="font-size:clamp(2rem,4vw,2.9rem);max-width:22ch;">{{ page.h1 | default: page.title }}</h1>
     <p class="lede measure" style="margin-top:14px;">{{ page.lede }}</p>
-    <div class="hero-actions"><a href="{{ '/#contatti' | relative_url }}" class="btn-primary">Prenota un primo colloquio</a></div>
+    <div class="hero-actions">
+      <a href="#contatti" class="btn-primary">Prenota un primo colloquio gratuito</a>
+      <a href="https://wa.me/{{ site.nap.phone_link | remove: '+' }}" class="btn-whatsapp" target="_blank" rel="noopener" data-track="whatsapp">Contattami su WhatsApp</a>
+    </div>
   </div>
 </section>
 
 <section style="padding-top:20px;">
   <div class="wrap service-grid">
-    <div class="measure-wide">{{ content }}</div>
-    <div class="servizio" style="cursor:default;">
-      <h3 style="margin-bottom:14px;">Per chi è pensato</h3>
+    <div class="measure-wide service-body">{{ content }}</div>
+    <aside class="servizio" style="cursor:default;">
+      <h2 class="servizio-side-title">Per chi è pensato</h2>
       <ul style="list-style:none;padding:0;margin:0;">
         {% for b in page.per_chi %}
         <li style="display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--sage-dark)" stroke-width="1.8" style="width:20px;height:20px;flex:none;margin-top:2px;"><path d="M4 12l6 6L20 6"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--sage-dark)" stroke-width="1.8" style="width:20px;height:20px;flex:none;margin-top:2px;" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg>
           <span>{{ b }}</span>
         </li>
         {% endfor %}
       </ul>
-    </div>
+    </aside>
   </div>
 </section>
 
@@ -51,30 +54,46 @@ layout: default
 </section>
 {% endif %}
 
+{% if page.faq %}
+{% include contatti-box.html section_class="none" heading="Prenota un primo colloquio gratuito" intro="Ricevo in studio a Padova (Corso Vittorio Emanuele II n. 150) e online. Scegli il canale che preferisci: ti risponderò entro 48 ore." show_padova_link=true %}
+{% else %}
+{% include contatti-box.html heading="Prenota un primo colloquio gratuito" intro="Ricevo in studio a Padova (Corso Vittorio Emanuele II n. 150) e online. Scegli il canale che preferisci: ti risponderò entro 48 ore." show_padova_link=true %}
+{% endif %}
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Service",
   "name": {{ page.h1 | default: page.title | jsonify }},
   "description": {{ page.description | jsonify }},
-  "serviceType": "Psicoterapia",
-  "areaServed": {{ site.nap.city | jsonify }},
+  "serviceType": {{ page.service_type | default: "Sostegno psicologico" | jsonify }},
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": {{ site.nap.city | jsonify }}
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Provincia di Padova"
+    }
+  ],
   "url": {{ page.url | absolute_url | jsonify }},
   "provider": {
     "@type": "Psychologist",
+    "@id": {{ '/' | absolute_url | append: '#psychologist' | jsonify }},
     "name": {{ site.nap.name | jsonify }},
-    "url": {{ '/' | absolute_url | jsonify }}
+    "url": {{ '/' | absolute_url | jsonify }},
+    "telephone": {{ site.nap.phone | jsonify }},
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": {{ site.nap.street | jsonify }},
+      "postalCode": {{ site.nap.postal_code | jsonify }},
+      "addressLocality": {{ site.nap.city | jsonify }},
+      "addressRegion": {{ site.nap.province | jsonify }},
+      "addressCountry": {{ site.nap.country | jsonify }}
+    }
   }
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ '/' | absolute_url | jsonify }} },
-    { "@type": "ListItem", "position": 2, "name": "Servizi", "item": {{ '/#servizi' | absolute_url | jsonify }} },
-    { "@type": "ListItem", "position": 3, "name": {{ page.h1 | default: page.title | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }
-  ]
-}
-</script>
+{% assign crumb_name = page.card_title | default: page.title %}
+{% include schema-breadcrumb.html parent_name="Servizi" parent_url="/#servizi" current_name=crumb_name current_url=page.url %}

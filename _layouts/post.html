@@ -11,8 +11,17 @@ layout: default
         <span class="tag">{{ cat | strip }}</span>
       {% endfor %}
       <h1 style="font-size:1.9rem;margin-top:14px;">{{ page.title }}</h1>
-      <span class="post-date" style="display:block;margin-bottom:22px;">{{ page.date | date: "%-d %B %Y" }}</span>
+      <span class="post-date" style="display:block;margin-bottom:22px;">{% include date-it.html date=page.date %}</span>
       {{ content }}
     </article>
+    <aside class="post-cta">
+      <h2>Vuoi parlarne insieme?</h2>
+      <p>Ricevo in studio a <a href="{{ '/psicologa-padova/' | relative_url }}">Padova</a> e online. Puoi contattarmi per fissare un primo colloquio conoscitivo gratuito.</p>
+      <div class="hero-actions" style="margin-top:18px;">
+        <a href="{{ '/#contatti' | relative_url }}" class="btn-primary">Prenota un primo colloquio gratuito</a>
+        <a href="https://wa.me/{{ site.nap.phone_link | remove: '+' }}" class="btn-whatsapp" target="_blank" rel="noopener" data-track="whatsapp">Contattami su WhatsApp</a>
+      </div>
+    </aside>
   </div>
 </section>
+{% include schema-breadcrumb.html parent_name="Blog" parent_url="/blog/" current_name=page.title current_url=page.url %}
