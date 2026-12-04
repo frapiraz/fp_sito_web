@@ -4,7 +4,8 @@ order: 40
 icon: users
 card_excerpt: Per coppie che vogliono ritrovare un dialogo autentico o attraversare insieme un momento di crisi.
 title: Terapia di coppia a Padova
-description: "Terapia di coppia a Padova e online con la Dott.ssa Francesca Pirazzo: uno spazio per ritrovare un dialogo autentico o attraversare insieme un momento di crisi."
+description: "Terapia di coppia a Padova e online con la Dott.ssa Francesca Pirazzo: uno spazio per ritrovare dialogo e affrontare momenti di crisi. Primo colloquio gratuito."
+service_type: Terapia di coppia
 h1: Terapia di coppia a Padova
 lede: Uno spazio protetto per ritrovare un dialogo autentico, o per attraversare insieme un momento di crisi.
 per_chi:
@@ -19,9 +20,14 @@ faq:
 - q: Gli incontri sono sempre in coppia o anche individuali?
   a: Il percorso è principalmente in coppia; in alcuni casi possono essere previsti anche incontri individuali,
     da valutare insieme.
+published: true
 ---
 
+## Quando la comunicazione si blocca
+
 Molte crisi di coppia non nascono dalla mancanza di amore, ma dalla perdita di un linguaggio condiviso: con il tempo si finisce per rispondere a schemi automatici invece che alla persona che si ha davanti in quel momento.
+
+## Come si svolge il lavoro insieme
 
 La terapia di coppia non è un luogo dove stabilire chi ha ragione, ma uno spazio in cui rallentare, ascoltarsi con attenzione nuova e imparare a esprimere bisogni e ferite senza che questo diventi un attacco per l'altro.
 

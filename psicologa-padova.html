@@ -1,23 +1,122 @@
 ---
 layout: default
-title: "Psicologa a Padova"
-description: "Psicologa a Padova con la Dott.ssa Francesca Pirazzo: percorsi individuali, di coppia, per giovani adulti, scolastici e perinatali, in presenza e online."
+title: "Studio di Psicologia a Padova"
+description: "Psicologa a Padova centro (Corso Vittorio Emanuele II n. 150) e online: individuale, coppia, ansia, scolastica e perinatale. Primo colloquio gratuito."
 permalink: /psicologa-padova/
 ---
-<section class="doc-page">
+<nav class="wrap" aria-label="Percorso di navigazione" style="padding-top:32px;">
+  <p class="breadcrumb" style="font-size:.88rem;color:var(--ink-soft);margin-bottom:0;">
+    <a href="{{ '/' | relative_url }}" style="border-bottom:1px solid var(--line);text-decoration:none;">Home</a>
+    &nbsp;/&nbsp; Studio di Psicologia a Padova
+  </p>
+</nav>
+
+<section class="hero" style="padding:36px 0 32px;">
   <div class="wrap">
-    <h1>Psicologa a Padova</h1>
-    <div class="doc-body">
-      <p>Sono la Dott.ssa Francesca Pirazzo, psicologa e psicoterapeuta in formazione in Psicoterapia Integrata. Ricevo a Padova in presenza, su appuntamento, e online, anche per chi vive fuori città.</p>
-      <h2>Come posso aiutarti a Padova</h2>
-      <ul>
-        <li><a href="{{ '/servizi/ansia-e-stress/' | relative_url }}">Ansia, stress e attacchi di panico</a></li>
-        <li><a href="{{ '/servizi/psicoterapia-individuale/' | relative_url }}">Psicoterapia individuale</a></li>
-        <li><a href="{{ '/servizi/terapia-di-coppia/' | relative_url }}">Terapia di coppia</a></li>
-        <li><a href="{{ '/servizi/psicologia-scolastica/' | relative_url }}">Psicologia scolastica</a></li>
-        <li><a href="{{ '/servizi/perinatalita/' | relative_url }}">Perinatalità: gravidanza e post partum</a></li>
-      </ul>
-      <p>Per scrivermi o chiamarmi, usa la sezione <a href="{{ '/#contatti' | relative_url }}">Contatti</a>.</p>
+    <h1 style="font-size:clamp(2rem,4.2vw,3rem);max-width:22ch;">Psicologa a Padova: lo studio in centro e i percorsi</h1>
+    <p class="lede measure" style="margin-top:14px;">Sono la Dott.ssa Francesca Pirazzo, psicologa e psicoterapeuta in formazione in Psicoterapia Integrata. Ricevo su appuntamento a Padova, in <strong>{{ site.nap.street }}</strong> ({{ site.nap.area_zone }}), e online.</p>
+    <div class="hero-actions">
+      <a href="#contatti" class="btn-primary">Prenota un primo colloquio gratuito</a>
+      <a href="https://wa.me/{{ site.nap.phone_link | remove: '+' }}" class="btn-whatsapp" target="_blank" rel="noopener" data-track="whatsapp">Contattami su WhatsApp</a>
     </div>
   </div>
 </section>
+
+<section class="band">
+  <div class="wrap chisono-grid">
+    <div>
+      <div class="portrait">
+        <picture>
+          <source srcset="{{ '/assets/img/francesca-chi-sono.webp' | relative_url }}" type="image/webp" width="800" height="1169">
+          <img src="{{ '/assets/img/francesca-chi-sono.jpg' | relative_url }}" alt="Dott.ssa Francesca Pirazzo, psicologa a Padova" width="1200" height="1754" loading="lazy" decoding="async">
+        </picture>
+      </div>
+    </div>
+    <div>
+      <div class="sec-head" style="margin-bottom:20px;"><h2>Un approccio integrato e su misura</h2></div>
+      <p class="measure-wide">Ogni persona porta con sé una storia unica: per questo non applico un unico protocollo rigido, ma co-costruisco il percorso più adatto utilizzando strumenti <em>Evidence Based</em> di Terapia Cognitivo-Comportamentale (CBT), Psicoterapia Sistemico-Familiare, Mindfulness e approccio psicodinamico.</p>
+      <p class="measure-wide">Lavoro con bambini, adolescenti, adulti e coppie, in studio a Padova e online, offrendo sedute anche in inglese e in spagnolo.</p>
+      <ul class="credentials">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg> {{ site.nap.albo }}</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg> Laurea Magistrale in Psicologia Clinica (Università di Padova)</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg> Specializzanda presso la {{ site.nap.school }}</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg> Master in Psicologia Scolastica in corso (DSA, ADHD, BES)</li>
+      </ul>
+    </div>
+    <div class="chisono-links">
+      <a class="btn-outline" href="{{ '/curriculum/' | relative_url }}">Scopri il mio curriculum</a>
+      <a class="btn-outline" href="{{ '/orientamento/' | relative_url }}">Scopri il mio orientamento</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Come posso aiutarti a Padova e online</h2>
+      <p>Scegli il percorso più vicino a ciò che stai vivendo per leggere come lavoro e quali temi affrontiamo insieme.</p>
+    </div>
+    <div class="servizi-grid">
+      {% assign servizi_ordinati = site.servizi | sort: 'order' %}
+      {% for s in servizi_ordinati %}
+      <a class="servizio" href="{{ s.url | relative_url }}">
+        {% assign icon_name = s.icon %}{% include icon.html %}
+        <h3>{{ s.card_title }}</h3>
+        <p>{{ s.card_excerpt }}</p>
+        <span class="servizio-link">Scopri di più</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap studio-grid">
+    <div>
+      <div class="sec-head" style="margin-bottom:20px;">
+        <h2>Lo studio a Padova</h2>
+        <p>{{ site.nap.street }}, {{ site.nap.postal_code }} {{ site.nap.city }} ({{ site.nap.province }}) — {{ site.nap.area_zone }}.</p>
+      </div>
+      <p class="measure-wide">Lo studio si trova in posizione centrale a Padova, a pochi passi da Prato della Valle, facilmente raggiungibile sia con i mezzi pubblici sia in auto. Ricevo <strong>dal lunedì al venerdì su appuntamento</strong>, con orari flessibili concordati insieme in base alle tue esigenze.</p>
+      <ul class="credentials">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg> <span><strong>Mezzi pubblici:</strong> comodo accesso dal tram (fermata Diaz) e dalle linee di autobus che servono la zona di Prato della Valle.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg> <span><strong>In auto:</strong> parcheggi pubblici a pagamento disponibili nelle vicinanze (Piazza Rabin / Prato della Valle, Via Diaz e vie limitrofe).</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg> <span><strong>Anche online:</strong> se vivi fuori Padova o preferisci collegarti da casa, i colloqui si svolgono online con la stessa cura e continuità.</span></li>
+      </ul>
+    </div>
+    <div class="map-illo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+      {% capture indirizzo %}{{ site.nap.street }}, {{ site.nap.postal_code }} {{ site.nap.city }}{% endcapture %}
+      <a class="btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query={{ indirizzo | url_encode }}" target="_blank" rel="noopener" data-track="maps">Apri l’indirizzo su Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:800px;">
+    <div class="sec-head" style="margin-bottom:24px;"><h2>Domande frequenti sullo studio a Padova</h2></div>
+    <div class="faq-wrap">
+      <details class="faq-item">
+        <summary>Come funziona il primo colloquio gratuito?<span class="plus">+</span></summary>
+        <p>È un primo incontro conoscitivo, in studio a Padova oppure online, in cui puoi raccontarmi cosa ti porta a chiedere supporto. Insieme valutiamo se e come iniziare un percorso, senza alcun vincolo a proseguire.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Quali sono i giorni e gli orari di ricevimento?<span class="plus">+</span></summary>
+        <p>Ricevo dal lunedì al venerdì solo su appuntamento, con disponibilità flessibile concordata direttamente al momento del primo contatto, sia in presenza in Corso Vittorio Emanuele II n. 150 sia online.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Posso alternare sedute in studio a Padova e incontri online?<span class="plus">+</span></summary>
+        <p>Sì, quando necessario è possibile concordare incontri online per continuità del percorso, ad esempio in caso di impegni lavorativi, studio o spostamenti.</p>
+      </details>
+      <details class="faq-item">
+        <summary>A chi si rivolgono i percorsi?<span class="plus">+</span></summary>
+        <p>Seguo adulti, giovani adulti, coppie, genitori nel periodo perinatale (gravidanza e post partum) e bambini o ragazzi in ambito scolastico, inclusi percorsi di supporto per DSA, ADHD e BES.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+{% include contatti-box.html heading="Contatta lo studio a Padova" intro="Scrivimi su WhatsApp, chiamami o mandami un’email: ti risponderò entro 48 ore per fissare il primo colloquio gratuito." %}
+
+{% include schema-psychologist.html description=page.description %}
+{% include schema-breadcrumb.html current_name="Studio di Psicologia a Padova" current_url=page.url %}

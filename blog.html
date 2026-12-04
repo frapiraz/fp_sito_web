@@ -22,7 +22,7 @@ permalink: /blog/
       {% for cat in cats %}
         <span class="tag">{{ cat | strip }}</span>
       {% endfor %}
-        <span class="post-date">{{ post.date | date: "%-d %B %Y" }}</span>
+        <span class="post-date">{% include date-it.html date=post.date %}</span>
         <h3>{{ post.title }}</h3>
         <p>{{ post.excerpt | default: post.description }}</p>
       </a>
@@ -30,3 +30,4 @@ permalink: /blog/
     </div>
   </div>
 </section>
+{% include schema-breadcrumb.html current_name="Blog" current_url=page.url %}

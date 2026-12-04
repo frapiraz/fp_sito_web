@@ -4,7 +4,8 @@ order: 15
 icon: user
 card_excerpt: Un percorso su misura per capire ciò che stai vivendo, dare spazio alle tue emozioni e costruire strumenti per affrontare i cambiamenti.
 title: Psicoterapia individuale a Padova
-description: "Psicoterapia individuale a Padova e online con la Dott.ssa Francesca Pirazzo: un percorso su misura per difficoltà emotive, pensieri ricorrenti e cambiamenti."
+description: "Psicoterapia individuale a Padova e online con la Dott.ssa Francesca Pirazzo: percorso integrato su misura per difficoltà emotive. Primo colloquio gratuito."
+service_type: Sostegno psicologico e psicoterapia individuale
 h1: Psicoterapia individuale a Padova
 lede: Uno spazio dedicato solo a te, per capire cosa ti porta a chiedere aiuto e costruire insieme il percorso più adatto alla tua storia.
 per_chi:
@@ -20,6 +21,10 @@ faq:
 published: true
 ---
 
+## Uno spazio di ascolto dedicato a te
+
 Ci sono momenti in cui sentiamo di avere bisogno di uno spazio tutto nostro, per fermarci e osservare ciò che stiamo vivendo. La psicoterapia individuale nasce proprio da questo: un ascolto attento, che tiene insieme la storia personale, i pensieri e le emozioni di oggi.
+
+## Un percorso su misura con approccio integrato
 
 Lavoro con un approccio di psicoterapia integrata, scegliendo insieme alla persona le strategie più adatte al suo caso, sempre sostenute da evidenze scientifiche. Non esiste una formula valida per tutti: il percorso si costruisce passo dopo passo, rispettando i tempi di ciascuno.

@@ -1,16 +1,14 @@
 title: "Dott.ssa Francesca Pirazzo"
-tagline: "Psicologa a Padova"   # titolo scheda della home: «Dott.ssa Francesca Pirazzo | Psicologa a Padova»
-description: "Psicologa e psicoterapeuta in formazione in Psicoterapia Integrata. Individuale, di coppia, adulti e adolescenti, scolastica, perinatale a Padova e online."
+tagline: "Psicologa a Padova e Online"
+description: "Psicologa e psicoterapeuta in formazione a Padova e online: percorsi individuali, di coppia, ansia, scolastica e perinatale. Primo colloquio gratuito."
 url: "https://www.francescapirazzo.it"
 baseurl: ""
 lang: it
-# Immagine di anteprima per Google/social (Open Graph e Twitter Card, via jekyll-seo-tag)
-image: /assets/img/og-image.png
+logo: /assets/img/icon-192.png
 locale: it_IT
 author: "Dott.ssa Francesca Pirazzo"
 twitter:
-  username: francescapirazzo
-  card: summary
+  card: summary_large_image
 
 # ============================================================
 # NAP (Nome, indirizzo, telefono) — un'unica fonte di verità.
@@ -24,16 +22,41 @@ nap:
   city: "Padova"
   province: "PD"
   country: "IT"
+  area_zone: "zona Prato della Valle / Centro"
+  hours_note: "Lun–Ven (su appuntamento, in studio e online)"
   phone: "+39 352 296 0685"
   phone_link: "+393522960685"
   email: "info@francescapirazzo.it"
   piva: "05705240280"
   albo: "Iscrizione Albo degli Psicologi del Veneto n. 15280"
   school: "Scuola di Psicoterapia Integrata"
-  # Profili social reali (quando pronti): finiscono nei dati strutturati (sameAs).
+  languages:
+    - "it"
+    - "en"
+    - "es"
+  instagram: "https://www.instagram.com/francescapirazzo.psicologa/"
+  linkedin: "https://www.linkedin.com/in/francesca-pirazzo-26a8a521a/"
+  # Profili social reali: finiscono nei dati strutturati (sameAs).
   same_as:
     - "https://www.instagram.com/francescapirazzo.psicologa/"
     - "https://www.linkedin.com/in/francesca-pirazzo-26a8a521a/"
+
+# ============================================================
+# Google Ads (predisposizione spenta di default — zero cookie).
+# Quando attiverai le campagne:
+# 1. Inserisci qui il tuo Google Tag ID (es. "AW-123456789") e le
+#    etichette di conversione corrispondenti.
+# 2. Prima di pubblicare con un ID attivo, integra Google Consent Mode v2
+#    con un banner cookie (CMP) e aggiorna privacy-policy.html.
+# Finché `id` resta vuoto, non viene caricato alcuno script Google e la
+# CSP rimane rigorosamente cookie-free (solo self + GoatCounter).
+# ============================================================
+google_ads:
+  id: ""
+  conversions:
+    phone: ""
+    whatsapp: ""
+    email: ""
 
 plugins:
   - jekyll-seo-tag
