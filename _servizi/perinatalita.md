@@ -46,3 +46,5 @@ Il periodo perinatale può inoltre essere accompagnato da difficoltà emotive pi
 Lavoreremo insieme per riconoscere i propri bisogni e quelli del proprio bambino, affrontare le difficoltà emotive e relazionali, valorizzare le risorse personali e ritrovare un equilibrio tra la propria individualità e il nuovo ruolo genitoriale.
 
 L’obiettivo non è imparare a essere genitori perfetti, ma costruire un modo autentico e personale di vivere la genitorialità, in cui prendersi cura dell’altro non significhi rinunciare a prendersi cura di sé.
+
+Quando i cambiamenti legati alla genitorialità coinvolgono anche gli equilibri relazionali è possibile affiancare un percorso di [terapia di coppia](/servizi/terapia-di-coppia/), online o presso lo [studio di psicologia a Padova](/psicologa-padova/).
