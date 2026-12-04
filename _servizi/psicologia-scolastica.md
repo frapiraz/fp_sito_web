@@ -10,9 +10,9 @@ h1: Psicologia scolastica e supporto DSA/ADHD a Padova
 lede: Le difficoltà scolastiche non sono riducibili a una semplice questione di rendimento. Cosa succede quando questo importante percorso, anziché essere un’occasione di crescita, diventa fonte di ansia, insicurezze e frustrazione?
 per_chi:
   - Incertezza su scelte di studio e organizzazione
-  - Ansia da prestazione scolastica o universitaria
+  - Difficoltà nel passaggio all'indipendenza
   - Bassa autostima o senso di inadeguatezza
-  - Metodo di studio, concentrazione e gestione del tempo
+  - Difficoltà nelle relazioni sentimentali o amicali
   - DSA, ADHD, BES
   - Bullismo
 faq:
