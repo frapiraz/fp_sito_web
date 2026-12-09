@@ -121,26 +121,34 @@
     mains = []; items = []; layerG = null;
 
     const mobile = W < 640;
-    // Punto di partenza: il fondo degli steli nel disegno dell'hero
-    // (nel disegno i due steli finiscono a circa il 33% e il 41% della larghezza)
+    // Punto di partenza: i due steli principali del papavero nell'hero SVG
+    // (viewBox 130 91 700 917: stelo sx ~x=364 -> 33.5%, stelo dx ~x=432 -> 43.1%).
+    // Le radici iniziano esattamente dove inizia la dissolvenza dell'hero (86% -> 100%)
+    // così i due tratti si fondono in cross-fade continuo senza stacchi.
     const art = document.querySelector('.hero-art svg');
-    let aX, bX;
+    let aX, bX, fadeH = 90;
     if (art) {
       const r = art.getBoundingClientRect();
-      aX = r.left + window.scrollX + r.width * 0.333;
-      bX = r.left + window.scrollX + r.width * 0.41;
-      startY = r.bottom + window.scrollY - r.height * 0.03;
+      aX = r.left + window.scrollX + r.width * 0.335;
+      bX = r.left + window.scrollX + r.width * 0.431;
+      startY = r.bottom + window.scrollY - r.height * 0.13;
+      fadeH = Math.max(48, r.height * 0.12);
+      // Spessore tratto coerente con quello effettivo degli steli dell'hero (3.8 su viewBox 700)
+      const pen = clamp(3.6 * (r.width / 700), 1.45, 2.45);
+      layer.style.setProperty('--root-w', pen.toFixed(2) + 'px');
+      layer.style.setProperty('--root-br-w', (pen * 0.78).toFixed(2) + 'px');
+      layer.style.setProperty('--root-lf-w', (pen * 0.70).toFixed(2) + 'px');
     } else {
       aX = W * 0.86 - 14; bX = W * 0.86 + 14; startY = 90;
     }
     const endY = docH - 30;
     if (endY - startY < 200) { built = false; return; }
 
-    // sfumatura d'ingresso: le radici "emergono" dalla dissolvenza degli steli
+    // Cross-fade d'ingresso sincronizzato con la dissolvenza in basso dell'hero (0.86 -> 1.0)
     const ns = 'http://www.w3.org/2000/svg';
     const defs = document.createElementNS(ns, 'defs');
     defs.innerHTML =
-      '<linearGradient id="rootfade" gradientUnits="userSpaceOnUse" x1="0" y1="' + (startY - 30) + '" x2="0" y2="' + (startY + 110) + '">' +
+      '<linearGradient id="rootfade" gradientUnits="userSpaceOnUse" x1="0" y1="' + startY.toFixed(1) + '" x2="0" y2="' + (startY + fadeH).toFixed(1) + '">' +
       '<stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>' +
       '<mask id="rootmask" maskUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + docH + '">' +
       '<rect x="0" y="0" width="' + W + '" height="' + docH + '" fill="url(#rootfade)"/></mask>';
@@ -168,29 +176,33 @@
     layerG = g;
 
     const rand = rng(20240611);
-    const stepY = 30;
-    const wave = mobile ? 230 : 300;           // lunghezza d'onda dell'intreccio
-    const amp = mobile ? 20 : 30;              // ampiezza dell'intreccio
+    const stepY = 24;
+    const wave = mobile ? 240 : 320;           // lunghezza d'onda dell'intreccio
+    const amp = mobile ? 18 : 28;              // ampiezza dell'intreccio
     const gap0 = Math.abs(bX - aX) / 2;
     const cx0 = (aX + bX) / 2;
-    const sway = W * (mobile ? 0.10 : 0.13);
+    const sway = W * (mobile ? 0.09 : 0.12);
+    const joinEndY = startY + fadeH * 0.7;
     const A = [], B = [];
     for (let y = startY, i = 0; y <= endY; y += stepY, i++) {
-      const t = (y - startY) / (endY - startY);
-      const centre = cx0 + (W * (mobile ? 0.62 : 0.66) - cx0) * smooth(clamp(t * 1.8)) +
-        (Math.sin(i * 0.30) * sway + Math.sin(i * 0.10 + 1) * sway * 0.5) * smooth(clamp(t * 7));
-      const g_ = gap0 + (amp - gap0) * smooth(clamp((y - startY) / 220));
-      const ph = ((y - startY) / wave) * Math.PI * 2;
+      const dy = Math.max(0, y - joinEndY);
+      const t = dy / Math.max(1, endY - joinEndY);
+      const easeIn = smooth(clamp(dy / 260));  // uscita verticale tangente agli steli
+      const centre = cx0 + (W * (mobile ? 0.62 : 0.66) - cx0) * smooth(clamp(t * 1.6)) * easeIn +
+        (Math.sin(dy * 0.010) * sway + Math.sin(dy * 0.0033 + 1) * sway * 0.5) * easeIn;
+      const g_ = gap0 + (amp - gap0) * easeIn;
+      const ph = (dy / wave) * Math.PI * 2;
       const off = g_ * Math.cos(ph);
       A.push([clamp(centre - off, 12, W - 12), y]);
       B.push([clamp(centre + off, 12, W - 12), y]);
     }
     mains.push(addPath('r-main', A), addPath('r-main', B));
 
-    // Viticci e foglie lungo i due steli, alternati
-    const gap = mobile ? 92 : 66;
+    // Viticci e foglie lungo i due steli, alternati (iniziano sotto il fondo dell'hero)
+    const gap = mobile ? 92 : 68;
     let side = 1, v = 0;
-    for (let y = startY + 36; y < endY - 90; y += gap * (0.8 + rand() * 0.5)) {
+    const firstItemY = startY + fadeH + (mobile ? 28 : 44);
+    for (let y = firstItemY; y < endY - 90; y += gap * (0.8 + rand() * 0.5)) {
       const pts = v ? B : A;
       const idx = clamp(Math.round((y - startY) / stepY), 1, pts.length - 2);
       const bx = pts[idx][0], by = pts[idx][1];
