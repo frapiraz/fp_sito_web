@@ -1,0 +1,17 @@
+<div class="servizi-grid">
+  {% assign servizi_ordinati = site.servizi | sort: 'order' %}
+  {% for s in servizi_ordinati %}
+  <a class="servizio" href="{{ s.url | relative_url }}">
+    {% assign icon_name = s.icon %}{% include icon.html %}
+    <h3>{{ s.card_title }}</h3>
+    <p>{{ s.card_excerpt }}</p>
+    <span class="servizio-link">Scopri di più</span>
+  </a>
+  {% endfor %}
+  <a class="servizio servizio-cta" href="#contatti">
+    {% assign icon_name = "compass" %}{% include icon.html %}
+    <h3>Non sai da dove iniziare?</h3>
+    <p>Ogni percorso si costruisce insieme: raccontami cosa stai vivendo nel primo colloquio gratuito.</p>
+    <span class="servizio-link">Contattami</span>
+  </a>
+</div>

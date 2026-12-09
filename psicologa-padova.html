@@ -56,17 +56,7 @@ permalink: /psicologa-padova/
       <h2>Come posso aiutarti a Padova e online</h2>
       <p>Scegli il percorso più vicino a ciò che stai vivendo per leggere come lavoro e quali temi affrontiamo insieme.</p>
     </div>
-    <div class="servizi-grid">
-      {% assign servizi_ordinati = site.servizi | sort: 'order' %}
-      {% for s in servizi_ordinati %}
-      <a class="servizio" href="{{ s.url | relative_url }}">
-        {% assign icon_name = s.icon %}{% include icon.html %}
-        <h3>{{ s.card_title }}</h3>
-        <p>{{ s.card_excerpt }}</p>
-        <span class="servizio-link">Scopri di più</span>
-      </a>
-      {% endfor %}
-    </div>
+    {% include servizi-grid.html %}
   </div>
 </section>
 
