@@ -409,30 +409,41 @@
   .credentials svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--sage-dark);}
 
   /* ============ Servizi ============ */
-  /* Flex invece di grid: con 5, 6, 7... servizi l'ultima riga resta centrata */
-  .servizi-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;}
-  .servizi-grid > .servizio{flex:0 1 calc((100% - 66px) / 4);min-width:0;}
-  @media (max-width:980px){ .servizi-grid > .servizio{flex-basis:calc((100% - 22px) / 2);} }
-  /* Telefono: 2 colonne (2x2) invece di una lista lunga, per risparmiare spazio */
+  /* Griglia 3x2 su desktop e 2x3 su tablet/mobile (5 servizi + card CTA) */
+  .servizi-grid{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:22px;}
+  @media (max-width:900px){ .servizi-grid{grid-template-columns:repeat(2, minmax(0, 1fr));} }
+  .servizio{
+    display:flex;flex-direction:column;text-decoration:none;color:inherit;
+    background:var(--paper);border:1px solid var(--line);
+    border-radius:28px 10px 28px 10px;padding:30px 24px;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .servizio:nth-child(2n){border-radius:10px 28px 10px 28px;}
+  a.servizio:hover,a.servizio:focus-visible{
+    transform:translateY(-3px);box-shadow:0 14px 30px var(--shadow);border-color:var(--sage-dark);
+  }
+  .servizio-cta{
+    background:var(--sand);
+    border-color:color-mix(in srgb, var(--sage-dark) 38%, var(--line));
+  }
+  .servizio svg{width:36px;height:36px;color:var(--sage-dark);margin-bottom:16px;flex:none;}
+  .servizio h3{font-size:1.12rem;margin-bottom:8px;}
+  .servizio p{font-size:.95rem;color:var(--ink-soft);margin:0;}
+  .servizio-link{
+    display:inline-block;margin-top:auto;padding-top:18px;
+    font-size:.95rem;font-weight:600;color:var(--sage-dark);
+  }
+  .servizio-link::after{content:' \2192';display:inline-block;transition:transform .18s ease;}
+  a.servizio:hover .servizio-link::after,a.servizio:focus-visible .servizio-link::after{transform:translateX(3px);}
   @media (max-width:560px){
     .servizi-grid{gap:14px;}
-    .servizi-grid > .servizio{flex-basis:calc((100% - 14px) / 2);}
     .servizio{padding:22px 16px;}
     .servizio svg{width:30px;height:30px;margin-bottom:12px;}
     .servizio h3{font-size:1rem;}
     .servizio p{font-size:.88rem;}
+    .servizio-link{font-size:.9rem;padding-top:14px;}
   }
-  .servizio{
-    display:block;text-decoration:none;color:inherit;
-    background:var(--paper);border:1px solid var(--line);
-    border-radius:28px 10px 28px 10px;padding:30px 24px;
-  }
-  .servizio:nth-child(2n){border-radius:10px 28px 10px 28px;}
-  .servizio svg{width:38px;height:38px;color:var(--sage-dark);margin-bottom:16px;}
-  .servizio h3{font-size:1.12rem;margin-bottom:8px;}
-  .servizio p{font-size:.95rem;color:var(--ink-soft);margin:0;}
-  .servizio-link{display:inline-block;margin-top:16px;font-size:.95rem;font-weight:600;color:var(--sage-dark);}
-  .servizio-link::after{content:' \2192';}
+  @media (max-width:380px){ .servizi-grid{grid-template-columns:1fr;} }
 
   /* ============ Come funziona (timeline) ============ */
   .timeline{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;}
@@ -550,7 +561,6 @@
     .hero-actions .btn-ghost{align-self:center;}
 
     .portrait{max-width:300px;aspect-ratio:2/3;margin:0 auto;}
-    .servizio{padding:26px 22px;}
 
     .faq-item{padding:4px 0;}
     .faq-item summary{min-height:56px;padding:10px 0;}
