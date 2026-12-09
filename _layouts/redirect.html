@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'it' }}">
+<head>
+  <meta charset="utf-8">
+  <title>Reindirizzamento in corso&hellip;</title>
+  <link rel="canonical" href="{{ page.redirect.to }}">
+  <script>location="{{ page.redirect.to }}"</script>
+  <meta http-equiv="refresh" content="0; url={{ page.redirect.to }}">
+</head>
+<body>
+  <h1>Reindirizzamento in corso&hellip;</h1>
+  <p><a href="{{ page.redirect.to }}">Clicca qui se non vieni reindirizzato automaticamente.</a></p>
+</body>
+</html>
