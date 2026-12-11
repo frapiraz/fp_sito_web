@@ -101,6 +101,8 @@ collections:
           - { label: "Bussola", value: "compass" }
           - { label: "Scudo", value: "shield" }
           - { label: "Casa", value: "home" }
+          - { label: "Libro aperto", value: "book" }
+          - { label: "Fiocco di nascita", value: "ribbon" }
       - label: "Descrizione breve (card in homepage)"
         name: "card_excerpt"
         widget: "text"
