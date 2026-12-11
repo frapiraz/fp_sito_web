@@ -1,7 +1,7 @@
 ---
 card_title: Perinatalità
 order: 30
-icon: home
+icon: ribbon
 card_excerpt: Sostegno durante la gravidanza e il post partum per ritrovare un equilibrio tra genitorialità e identità personale.
 title: Psicologa perinatale a Padova
 description: "Psicologa perinatale a Padova e online: sostegno in gravidanza, post partum, genitorialità e primo anno di vita del bambino. Primo colloquio gratuito."

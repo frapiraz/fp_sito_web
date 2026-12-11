@@ -1,7 +1,7 @@
 ---
 card_title: Psicologia Scolastica
 order: 20
-icon: chat
+icon: book
 card_excerpt: Sostegno a bambini, adolescenti e studenti universitari nelle difficoltà scolastiche, emotive e relazionali.
 title: Psicologa scolastica a Padova
 description: "Psicologa scolastica a Padova e online: supporto per DSA, ADHD, BES, ansia scolastica, bullismo, metodo di studio e orientamento. Primo colloquio gratuito."
