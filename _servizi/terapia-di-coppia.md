@@ -27,7 +27,7 @@ faq:
 - q: Quanto durano gli incontri e con quale frequenza si svolgono?
   a: Le sedute di coppia hanno una durata concordata fin dall'inizio, generalmente intorno ai 60 minuti, con una frequenza settimanale o quindicinale che definiamo insieme in base alle vostre esigenze e agli obiettivi del percorso.
 - q: Possiamo fare le sedute di coppia online oppure solo in studio a Padova?
-  a: "Entrambe le modalità sono disponibili: potete scegliere gli incontri in presenza nello studio di Padova (Corso Vittorio Emanuele II n. 150), le sedute online in videochiamata, oppure alternare le due opzioni quando necessario."
+  a: "Entrambe le modalità sono disponibili: potete scegliere gli incontri in presenza nello studio di Padova (Corso Vittorio Emanuele II n. 150, Studio Persefone), le sedute online in videochiamata, oppure alternare le due opzioni quando necessario."
 published: true
 ---
 
